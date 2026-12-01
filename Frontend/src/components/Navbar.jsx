@@ -15,7 +15,7 @@ export default function Navbar() {
             console.log("LogOut Called!");
 
             const response = await api.get(
-                "http://localhost:5000/logout"
+                "/logout"
             );
             setUser1(null)
             navigate('/login')
