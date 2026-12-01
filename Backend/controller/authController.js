@@ -43,7 +43,7 @@ const loginUser = async (req, res) => {
         res.cookie("token", token, {
             maxAge: 24 * 60 * 60 * 1000,
             httpOnly: true,
-            // secure: process.env.NODE_ENV === "production",
+            secure: true,
             sameSite: 'none',
             path: '/'
         })
@@ -121,7 +121,7 @@ const registerUser = async (req, res) => {
                 res.cookie("token", token, {
                     maxAge: 24 * 60 * 60 * 1000,
                     httpOnly: true,
-                    // secure: process.env.NODE_ENV === "production",
+                    secure: true,
                     sameSite: 'none',
                     path: '/'
                 })
