@@ -44,7 +44,7 @@ const loginUser = async (req, res) => {
             maxAge: 24 * 60 * 60 * 1000,
             httpOnly: true,
             // secure: process.env.NODE_ENV === "production",
-            sameSite: 'lax',
+            sameSite: 'none',
             path: '/'
         })
         res.status(202).json({
@@ -122,7 +122,7 @@ const registerUser = async (req, res) => {
                     maxAge: 24 * 60 * 60 * 1000,
                     httpOnly: true,
                     // secure: process.env.NODE_ENV === "production",
-                    sameSite: 'lax',
+                    sameSite: 'none',
                     path: '/'
                 })
                 res.status(201).json({
