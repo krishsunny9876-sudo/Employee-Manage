@@ -8,7 +8,12 @@ router.post("/register", registerUser)
 router.post("/login", loginUser)
 
 router.get("/logout", (req, res) => {
-    res.clearCookie("token")
+    res.clearCookie("token", {
+        httpOnly: true,
+        secure: true,
+        sameSite: "none",
+        path: "/"
+    })
     res.status(200).json({
         "message": "logout successFully",
         data: null
