@@ -13,7 +13,7 @@ app.use(cookieParser())
 
 const allowedOrigins = [
     "http://localhost:5173",
-    "https://employee-manage-backend-oels.onrender.com"
+    "https://employee-manage-frontend.onrender.com"
 ];
 
 app.use(cors({
