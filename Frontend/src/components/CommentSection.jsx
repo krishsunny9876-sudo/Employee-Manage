@@ -230,7 +230,7 @@ export default function CommentSection() {
                                                 }
                                                 {user1.role === 'manager' && (obj.user.role !== 'manager' && obj.user.role !== 'admin') &&
                                                     <>
-                                                        {commentLoad === obj.user._id ? <h2 className="bg-yellow-600 font-bold text-white rounded-md px-1">Updating...</h2> :
+                                                        {commentLoad === obj.user._id ? <h2 className="bg-yellow-600 font-bold text-white rounded-md px-1 max-[600px]:hidden">Updating...</h2> :
                                                             <>
                                                                 {obj.user.score.tasks.includes(taskCurrent._id) ? (
                                                                     <h2 className="bg-blue-500 font-bold cursor-pointer text-white rounded-md px-1 max-[600px]:hidden" onClick={() => { giveScore(obj.user._id, taskCurrent._id, -1) }}>Unscore</h2>) :
