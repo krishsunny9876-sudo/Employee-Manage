@@ -33,6 +33,7 @@ export default function Register() {
         })
       }
       else {
+        setLoading(false)
         alert('Sorry Something Went Wrong!')
         return
       }
@@ -62,7 +63,7 @@ export default function Register() {
       <div className="w-full h-full flex flex-col justify-center items-center gap-5">
         <div className=" bg-cyan-200 p-4 w-fit border-20 border-green-200 rounded-md">
           <h2 className="text-zinc-700 font-bold text-[20px] text-center mb-3">Create Account</h2>
-          <form onSubmit={handleSubmit} className="flex flex-col justify-center items-center gap-4">
+          <form onSubmit={(!loading) && handleSubmit} className="flex flex-col justify-center items-center gap-4">
             <input type="text" placeholder='Username...'
               onChange={(e) => {
                 setTempData(prev => ({

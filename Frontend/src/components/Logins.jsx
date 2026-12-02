@@ -59,7 +59,7 @@ export default function Logins() {
             <div className="w-full h-full flex flex-col justify-center items-center gap-5">
                 <div className=" bg-cyan-200 p-5 w-fit border-20 border-green-200 rounded-md">
                     <h2 className="text-zinc-700 font-bold text-[20px] text-center mb-3">Login Account</h2>
-                    <form onSubmit={handleSubmit} className="flex flex-col justify-center items-center gap-4">
+                    <form onSubmit={(!loading) && handleSubmit} className="flex flex-col justify-center items-center gap-4">
                         <input type="text" placeholder='Username...'
                             onChange={(e) => {
                                 setTempData(prev => ({
