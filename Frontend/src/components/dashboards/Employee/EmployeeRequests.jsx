@@ -197,7 +197,7 @@ export default function EmployeeRequests() {
                                 setOpenForm(false)
                             }} />
                         </div>
-                        <form onSubmit={handleSubmit}>
+                        <form onSubmit={(!loading) && handleSubmit}>
                             <label htmlFor="type" className="mr-5 font-bold">Type</label>
                             <select id="type"
                                 value={type}

@@ -203,7 +203,7 @@ export default function TaskPage({ role = 'employee' }) {
                                 setOpenForm(false)
                             }} />
                         </div>
-                        <form onSubmit={handleSubmit} className='text-center'>
+                        <form onSubmit={(!loading) && handleSubmit} className='text-center'>
                             <div className="flex gap-2 mt-2">
                                 <input type="text" placeholder='Title...'
                                     defaultValue={task.title ?? ""}

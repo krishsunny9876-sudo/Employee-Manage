@@ -14,7 +14,6 @@ export default function UseUsers() {
                 newUser
             );
         } catch (error) {
-            console.log(error.response?.data || error.message);
             throw error
         }
     }
@@ -26,7 +25,6 @@ export default function UseUsers() {
                 newUser
             );
         } catch (error) {
-            console.log(error.response?.data || error.message);
             throw error
         }
     }
@@ -39,7 +37,6 @@ export default function UseUsers() {
             );
             return response.data.data;
         } catch (error) {
-            console.log(error.response?.data || error.message);
             return null;
         }
     }
@@ -192,7 +189,6 @@ export default function UseUsers() {
 
             return response.data.data;
         } catch (error) {
-            console.log(error.response?.data || error.message);
             return null;
         }
     }
@@ -208,7 +204,6 @@ export default function UseUsers() {
             setLoading(false)
         } catch (error) {
             setLoading(false)
-            console.log(error.response?.data || error.message);
         }
     }
 
@@ -227,7 +222,6 @@ export default function UseUsers() {
         } catch (error) {
             setLoading(false)
             setAdminCheck(false)
-            console.log(error.response?.data || error.message);
         }
     }
 

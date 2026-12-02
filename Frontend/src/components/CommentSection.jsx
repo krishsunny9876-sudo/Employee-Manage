@@ -84,6 +84,7 @@ export default function CommentSection() {
     }
 
     async function addComment() {
+        if (loading) return;
         if (commentText?.trim()) {
             try {
                 setLoading(true)

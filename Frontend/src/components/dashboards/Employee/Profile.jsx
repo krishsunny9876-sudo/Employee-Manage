@@ -46,9 +46,11 @@ export default function Profile() {
 
                                 <div className="w-full flex justify-around mt-3">
                                     <Buttons texts={"Update"} methods={() => {
+                                        if (loading) return;
                                         editWorkRole()
                                     }} />
                                     <Buttons color={'red'} texts={'Cancel'} methods={() => {
+                                        if (loading) return;
                                         setWorkRole(null)
                                         setOpenForm(false)
                                     }} />
