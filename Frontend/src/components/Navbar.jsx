@@ -4,24 +4,25 @@ import Buttons from "./Buttons"
 import { api } from "../api"
 import { EllipsisVertical, X } from "lucide-react";
 import { useState } from "react";
+import Loadings2 from "./Loadings2";
 
 export default function Navbar() {
     const { user1, setUser1 } = useGlobal()
     const navigate = useNavigate()
+    const [loading, setLoading] = useState(false)
     const [openOption, setOpenOption] = useState(false)
 
     async function logOut() {
         try {
-            console.log("LogOut Called!");
-
+            setLoading(true)
             const response = await api.get(
                 "/logout"
             );
             setUser1(null)
+            setLoading(false)
             navigate('/login')
-            console.log("LogOut successFull!");
         } catch (error) {
-            console.log(error.response?.data || error.message);
+            setLoading(false)
         }
     }
 
@@ -29,6 +30,9 @@ export default function Navbar() {
         return (
             <div className="w-full h-[50px] bg-purple-300 border-b-2 border-blue-900
         flex justify-around items-center">
+                <div className={`fixed -top-10 left-2 transition-all duration-500 ${loading && 'top-1'}`}>
+                    <Loadings2 />
+                </div>
                 <h1 className='text-blue-800 font-bold w-fit text-2xl max-[600px]:text-[18px]'
                 >Company-Campus</h1>
                 <div className="text-center w-[180px]">
@@ -53,7 +57,6 @@ export default function Navbar() {
                         </div>
                     }
                 </div>
-
             </div>
         )
     }

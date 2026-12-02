@@ -4,6 +4,7 @@ import Loadings from "../../Loadings"
 import PageFooter from "../../PageFooter"
 import { useRef } from "react"
 import { EllipsisVertical, X } from "lucide-react";
+import Loadings2 from "../../Loadings2"
 
 export default function ManagerRequest() {
     const { managerLoading, getManagerData, setStatus } = useGlobal()
@@ -14,6 +15,7 @@ export default function ManagerRequest() {
         nameFilter: undefined,
         statusFilter: undefined
     })
+    const [loading, setLoading] = useState(false)
 
     const [pageNo, setPageNo] = useState(1)
     const [totalPage, setTotalPage] = useState(1)
@@ -36,11 +38,14 @@ export default function ManagerRequest() {
     async function apiCall() {
         let data;
         try {
+            setLoading(true)
             setMainData(null)
             data = await getManagerData(pageNo, limit, filterRequest.nameFilter, filterRequest.statusFilter)
             setMainData(data.data)
             setTotalPage(data.total)
+            setLoading(false)
         } catch (err) {
+            setLoading(false)
             setMainData([])
         }
     }
@@ -67,6 +72,7 @@ export default function ManagerRequest() {
 
     async function setResponse(id, data) {
         try {
+            setLoading(true)
             await setStatus(id, data)
 
             //for instant changement
@@ -82,14 +88,19 @@ export default function ManagerRequest() {
                     return obj
                 }
             })
+            setLoading(false)
             setMainData(temp)
         } catch (err) {
+            setLoading(false)
             alert("Soemthing Went Wrong!-Request not updated")
         }
     }
 
     return (
         <>
+            <div className={`fixed -top-10 left-2 transition-all duration-500 ${loading && 'top-1'}`}>
+                <Loadings2 />
+            </div>
             {openOption &&
                 <div className="fixed top-0 left-0 bg-black/50 w-[100%] h-[100%] z-50">
                     <div className="w-full h-full flex justify-center items-center">

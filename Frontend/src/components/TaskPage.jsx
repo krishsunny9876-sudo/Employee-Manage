@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { useGlobal } from '../hooks/UseContext'
 import Loadings from './Loadings'
 import Buttons from './Buttons'
+import Loadings2 from './Loadings2'
 
 export default function TaskPage({ role = 'employee' }) {
 
@@ -11,6 +12,7 @@ export default function TaskPage({ role = 'employee' }) {
     const [openForm, setOpenForm] = useState(false)
     const [mainData, setMainData] = useState(null)
     const navigate = useNavigate()
+    const [loading, setLoading] = useState(false)
 
     const [task, setTask] = useState({
         type: 'programmer',
@@ -23,13 +25,16 @@ export default function TaskPage({ role = 'employee' }) {
 
     async function getData() {
         try {
+            setLoading(true)
             let data = await allTaskGet()
             if (data.length > 0) {
                 setMainData(data)
             } else {
                 setMainData([])
             }
+            setLoading(false)
         } catch (err) {
+            setLoading(false)
             alert("Something went wrong! Tasks were not fetched!")
             setMainData([])
         }
@@ -57,18 +62,24 @@ export default function TaskPage({ role = 'employee' }) {
 
     async function setStatus(task, status) {
         try {
+            setLoading(true)
             await managerTaskEdit({ ...task, status })
             await getData()
+            setLoading(false)
         } catch (err) {
+            setLoading(false)
             alert("Something went wrong! try again later!")
         }
     }
 
     async function deleteTask(taskId) {
         try {
+            setLoading(true)
             await managerTaskDelete(taskId)
             await getData()
+            setLoading(false)
         } catch (err) {
+            setLoading(false)
             alert("something went wrong!")
         }
     }
@@ -78,6 +89,7 @@ export default function TaskPage({ role = 'employee' }) {
         if (task._id == null) {
             if (task.target && task.title) {
                 try {
+                    setLoading(true)
                     await managerTaskAdd(task)
                     alert("Task added successFully!")
                     setOpenForm(false)
@@ -90,7 +102,9 @@ export default function TaskPage({ role = 'employee' }) {
                         desc: '',
                         _id: null
                     })
+                    setLoading(false)
                 } catch (err) {
+                    setLoading(false)
                     alert("Something went wrong! try again later!")
                 }
             }
@@ -99,6 +113,7 @@ export default function TaskPage({ role = 'employee' }) {
             }
         } else {
             try {
+                setLoading(true)
                 await managerTaskEdit(task)
                 alert("Task updated successFully!")
                 setOpenForm(false)
@@ -111,7 +126,9 @@ export default function TaskPage({ role = 'employee' }) {
                     desc: '',
                     _id: null
                 })
+                setLoading(false)
             } catch (err) {
+                setLoading(false)
                 alert("Something went wrong! try again later!")
             }
         }
@@ -119,6 +136,9 @@ export default function TaskPage({ role = 'employee' }) {
 
     return (
         <div>
+            <div className={`fixed -top-10 left-2 transition-all duration-500 ${loading && 'top-1'}`}>
+                <Loadings2 />
+            </div>
             {role === 'manager' && <div className="mt-3 ml-3">
                 <Buttons texts={'+Add Task'} methods={() => {
                     setOpenForm(true)

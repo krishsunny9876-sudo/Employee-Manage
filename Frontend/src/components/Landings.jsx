@@ -22,7 +22,7 @@ export default function Landings() {
   }
   else {
     return (
-      <div className="w-full h-full ">
+      <div className="w-full h-full relative">
         <div className="p-2 flex flex-col justify-center items-center gap-3">
           <h1 className="text-[28px] font-bold text-zinc-700">Welcome to Company-Campus</h1>
           <Buttons texts={'Register new user'} methods={register} />

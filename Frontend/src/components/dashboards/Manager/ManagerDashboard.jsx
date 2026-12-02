@@ -2,8 +2,6 @@ import { NavLink, Outlet } from 'react-router-dom'
 
 export default function ManagerDashboard() {
 
-
-
     return (
         <>
             <div className='w-full flex items-center justify-center'>

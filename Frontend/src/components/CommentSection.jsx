@@ -3,12 +3,14 @@ import { useGlobal } from "../hooks/UseContext"
 import Buttons from "./Buttons"
 import { useState } from "react"
 import { EllipsisVertical, X } from "lucide-react";
+import Loadings2 from "./Loadings2";
 
 export default function CommentSection() {
     const { user1, taskCurrent, editUserScore, setTaskCurrent, commentEdit, commentAdd, commentDelete } = useGlobal()
     const navigate = useNavigate()
     const [commentText, setCommentText] = useState(null)
     const [openForm, setOpenForm] = useState(false)
+    const [loading, setLoading] = useState(false)
     const [editData, setEditData] = useState({
         desc: '',
         _id: ''
@@ -19,10 +21,13 @@ export default function CommentSection() {
     async function giveScore(id, taskId, score) {
         try {
             setCommentLoad(id)
+            setLoading(true)
             let updatedTask = await editUserScore(id, taskId, score)
             setTaskCurrent(updatedTask)
             setCommentLoad(0)
+            setLoading(false)
         } catch (err) {
+            setLoading(false)
             setCommentLoad(0)
             alert("Something went wrong!")
         }
@@ -30,9 +35,12 @@ export default function CommentSection() {
 
     async function deleteComment(commentId) {
         try {
+            setLoading(true)
             let task = await commentDelete(taskCurrent._id, commentId)
             setTaskCurrent(task)
+            setLoading(false)
         } catch (err) {
+            setLoading(false)
             alert("Something went wrong!")
         }
     }
@@ -47,10 +55,13 @@ export default function CommentSection() {
 
     async function editComment(commentId, desc) {
         try {
+            setLoading(true)
             let task = await commentEdit(taskCurrent._id, commentId, desc)
             setTaskCurrent(task)
             setOpenForm(false)
+            setLoading(false)
         } catch (err) {
+            setLoading(false)
             alert("Something went wrong!")
         }
     }
@@ -75,10 +86,13 @@ export default function CommentSection() {
     async function addComment() {
         if (commentText?.trim()) {
             try {
+                setLoading(true)
                 let task = await commentAdd(taskCurrent._id, commentText)
+                setLoading(false)
                 setTaskCurrent(task)
                 setCommentText(null)
             } catch (err) {
+                setLoading(false)
                 alert("Something went wrong!")
             }
         } else {
@@ -88,6 +102,9 @@ export default function CommentSection() {
 
     return (
         <div>
+            <div className={`fixed -top-10 left-2 transition-all duration-500 ${loading && 'top-1'}`}>
+                <Loadings2 />
+            </div>
             {openForm && <div className="fixed top-0 left-0 bg-black/50 w-[100%] h-[100%] z-50">
                 <div className="w-full h-full flex justify-center items-center">
                     <div className="p-4 bg-blue-300 rounded-[10px] relative">

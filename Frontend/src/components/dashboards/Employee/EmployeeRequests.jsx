@@ -2,6 +2,7 @@ import { useRef, useState } from "react"
 import { useGlobal } from "../../../hooks/UseContext"
 import Buttons from "../../Buttons"
 import { EllipsisVertical, X } from "lucide-react";
+import Loadings2 from "../../Loadings2";
 
 export default function EmployeeRequests() {
     const { user1, userRequestAdd, getProfile,
@@ -12,6 +13,7 @@ export default function EmployeeRequests() {
     const [to, setTo] = useState(null)
     const [type, setType] = useState('sick')
     const [openForm, setOpenForm] = useState(false)
+    const [loading, setLoading] = useState(false)
 
     function edits(id) {
         let getData = user1.request.filter((obj) => (obj._id === id))
@@ -23,8 +25,10 @@ export default function EmployeeRequests() {
     }
 
     async function deletes(id) {
+        setLoading(true)
         await userRequestDelete(id)
         await getProfile();
+        setLoading(false)
     }
 
 
@@ -54,10 +58,13 @@ export default function EmployeeRequests() {
                     }
                 })
                 try {
+                    setLoading(true)
                     await userRequestUpdate(request)
                     await getProfile()
+                    setLoading(false)
                     alert("Request Updated Successfully!")
                 } catch (err) {
+                    setLoading(false)
                     alert("something went wrong! try again later!")
                 }
             }
@@ -70,10 +77,13 @@ export default function EmployeeRequests() {
                     name: user1.name
                 }
                 try {
+                    setLoading(true)
                     await userRequestAdd(newRequest)
                     await getProfile()
+                    setLoading(false)
                     alert("Request Submitted Successfully!")
                 } catch (err) {
+                    setLoading(false)
                     alert("something Went Wrong! Try Again Later")
                 }
             }
@@ -90,6 +100,9 @@ export default function EmployeeRequests() {
 
     return (
         <>
+            <div className={`fixed -top-10 left-2 transition-all duration-500 ${loading && 'top-1'}`}>
+                <Loadings2 />
+            </div>
             {openOption &&
                 <div className="fixed top-0 left-0 bg-black/50 w-[100%] h-[100%] z-50">
                     <div className="w-full h-full flex justify-center items-center">
