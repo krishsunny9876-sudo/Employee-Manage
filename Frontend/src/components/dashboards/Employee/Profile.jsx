@@ -26,7 +26,7 @@ export default function Profile() {
 
     return (
         <>
-            <div className={`fixed -top-10 left-2 transition-all duration-500 ${loading && 'top-1'}`}>
+            <div className={`fixed -top-10 left-2 z-50 transition-all duration-500 ${loading && 'top-1'}`}>
                 <Loadings2 />
             </div>
             <div className='p-5 border-0 border-b-2 border-blue-500'>
