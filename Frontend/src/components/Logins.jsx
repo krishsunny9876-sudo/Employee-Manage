@@ -64,7 +64,7 @@ export default function Logins() {
                             onChange={(e) => {
                                 setTempData(prev => ({
                                     ...prev,
-                                    name: e.target.value
+                                    name: e.target.value.toLowerCase()
                                 }))
                             }}
                             value={tempData.name}
