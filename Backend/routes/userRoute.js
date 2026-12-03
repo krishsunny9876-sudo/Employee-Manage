@@ -6,43 +6,6 @@ const requestModel = require("../models/request-model");
 const router = express.Router()
 
 router.get("/profile", isLoggedIn, async (req, res) => {
-
-    //Set More Data or Properties To DB
-    // await requestModel.updateMany(
-    //     {
-    //         role: { $nin: ["admin", "manager"] }
-    //     },
-    //     {
-    //         $set: {
-    //             score: {
-    //                 tasks: [],
-    //                 value: 0
-    //             }
-    //         }
-    //     }
-    // );
-    // let datas = { ...req.user._doc }
-    // const { nameFilter, statusFilter } = req.query;
-
-    // if (nameFilter) {
-    //     let temp = datas.request.filter((reqObj) => (req))
-    // }
-
-    // const requests = await requestModel.find().populate("employee", "name");
-
-    // const bulkOperations = requests.map((request) => ({
-    //     updateOne: {
-    //         filter: { _id: request._id },
-    //         update: {
-    //             $set: {
-    //                 name: request.employee.name
-    //             }
-    //         }
-    //     }
-    // }));
-
-    // await requestModel.bulkWrite(bulkOperations);
-
     res.status(200).json({
         "message": "User found successfully",
         "data": { ...req.user._doc }

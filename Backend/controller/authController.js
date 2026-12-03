@@ -4,7 +4,6 @@ const { loginSchema, registerSchema } = require("../utils/joiCheck");
 const bcrypt = require("bcrypt")
 
 const loginUser = async (req, res) => {
-
     const { name, password } = req.body;
 
     let { error } = loginSchema.validate({ name, password })
